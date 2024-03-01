@@ -2,5 +2,5 @@ This library is used to interact with the [HashiCorp Vault API](https://www.hash
 
 # Contributing
 
-- [Contribution guidelines](CONTRIBUTING.md)
-- [Technical environment setup](DEVELOPERS.md)
+- [Contribution guidelines](https://github.com/Hansanto/kault/blob/main/CONTRIBUTING.md)
+- [Technical environment setup](https://github.com/Hansanto/kault/blob/main/DEVELOPERS.md)
