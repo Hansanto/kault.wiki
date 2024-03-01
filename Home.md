@@ -1,3 +1,6 @@
-Welcome!
+This library is used to interact with the [HashiCorp Vault API](https://www.hashicorp.com/products/vault).
 
-Let's find out how to use this library to interact with your Vault server.
+# Contributing
+
+- [Contribution guidelines](CONTRIBUTING.md)
+- [Technical environment setup](DEVELOPERS.md)
