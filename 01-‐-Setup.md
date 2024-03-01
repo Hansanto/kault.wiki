@@ -13,13 +13,13 @@ repositories {
 ```groovy
 dependencies {
   // for common environment
-  implementation("io.github.hansanto:kault:{version}")
+  implementation 'io.github.hansanto:kault:{version}'
   // for jvm environment
-  implementation("io.github.hansanto:kault-jvm:{version}")
+  implementation 'io.github.hansanto:kault-jvm:{version}'
   // for js environment
-  implementation("io.github.hansanto:kault-js:{version}")
+  implementation 'io.github.hansanto:kault-js:{version}'
   // for native environment
-  implementation("io.github.hansanto:kault-native:{version}")
+  implementation 'io.github.hansanto:kault-native:{version}'
 }
 ```
 
