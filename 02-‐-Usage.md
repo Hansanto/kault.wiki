@@ -80,4 +80,39 @@ val vaultClient = VaultClient {
 }
 ```
 
+# Authentication
+
+You can generate a new authentication token with the [authentication services](https://github.com/Hansanto/kault/wiki#auth-methods) and the method `login`.
+
+```kotlin
+import io.github.hansanto.kault.auth.approle.login
+import io.github.hansanto.kault.auth.kubernetes.login
+
+// Get token from appRole auth method
+val appRoleLoginResponse = vaultClient.auth.appRole.login { .. }
+
+// Get token from kubernetes auth method
+val kubernetesLoginResponse = vaultClient.auth.kubernetes.login { .. }
+
+// Get token from username & password auth method
+val userpassLoginResponse = vaultClient.auth.userpass.login("..", "..")
+
+// etc.
+```
+
+## Store a new token
+
+The instance `vaultClient.auth` provides a `login` method to call [authentication service](https://github.com/Hansanto/kault/wiki#auth-methods), read the response, and store the authentication token.
+
+> [!IMPORTANT]
+> The new token will override the previous token.
+
+```kotlin
+import io.github.hansanto.kault.auth.approle.login
+
+vaultClient.auth.login {
+  appRole.login { .. }
+}
+```
+
 TODO
