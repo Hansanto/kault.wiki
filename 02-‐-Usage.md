@@ -115,4 +115,40 @@ vaultClient.auth.login {
 }
 ```
 
+# Secret
+
+Use `vaultClient.secret.kv2` to interact with the secret engine.
+
+## Create or update
+
+You have several ways to register a new secret.
+
+The method `vaultClient.secret.kv2.createOrUpdateSecret` returns an instance of [KvV2WriteResponse](https://github.com/Hansanto/kault/blob/main/src/commonMain/kotlin/io/github/hansanto/kault/engine/kv/v2/response/KvV2WriteResponse.kt) that contains secret information.
+
+```kotlin
+val kv2 = vaultClient.secret.kv2
+val response = kv2.createOrUpdateSecret(...)
+print(response) // KvV2WriteResponse(createdTime=1970-01-01T00:00:00Z, customMetadata=null, deletionTime=null, destroyed=false, version=1)
+```
+
+### Object serialization
+
+[Kotlin serialization](https://kotlinlang.org/docs/serialization.html) can be used to transform an instance of a class as a secret.
+
+```kotlin
+import io.github.hansanto.kault.engine.kv.v2.createOrUpdateSecret
+
+@Serializable
+data class MySecret(val key1: String, val key2: MySubSecret) {
+
+    @Serializable
+    data class MySubSecret(val key3: String)
+}
+
+val kv2 = vaultClient.secret.kv2
+kv2.createOrUpdateSecret("my-secret") {
+    data(MySecret("value1", MySecret.MySubSecret("value3")))
+}
+```
+
 TODO
