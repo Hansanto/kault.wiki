@@ -74,15 +74,3 @@ dependencies {
   </dependency>
 </dependencies>
 ```
-
-# Dependencies
-## Ktor
-
-The library is using [ktor](https://ktor.io/) but doesn't force an [engine](https://ktor.io/docs/engines.html).
-
-Consequently, you need to include an [engine](https://ktor.io/docs/engines.html) in your dependencies in addition to this library.
-
-The version of [Ktor engine](https://ktor.io/docs/engines.html) must be greater or equal to `3.0.0` (due to a missing feature in previous versions).
-
-> [!NOTE]  
-> You can check the version used in [setting.gradle.kts](https://github.com/Hansanto/kault/blob/main/settings.gradle.kts).
