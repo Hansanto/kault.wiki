@@ -133,7 +133,10 @@ print(response) // KvV2WriteResponse(createdTime=1970-01-01T00:00:00Z, customMet
 
 ### Object serialization
 
-[Kotlin serialization](https://kotlinlang.org/docs/serialization.html) can be used to transform an instance of a class as a secret.
+> [!NOTE]
+> Recommended to transform your data.
+
+[Kotlin serialization](https://kotlinlang.org/docs/serialization.html) can be used to transform an instance of a class into a secret.
 
 ```kotlin
 import io.github.hansanto.kault.engine.kv.v2.createOrUpdateSecret
@@ -148,6 +151,57 @@ data class MySecret(val key1: String, val key2: MySubSecret) {
 val kv2 = vaultClient.secret.kv2
 kv2.createOrUpdateSecret("my-secret") {
     data(MySecret("value1", MySecret.MySubSecret("value3")))
+}
+```
+
+You can also customize the [Serializer](https://kotlinlang.org/api/kotlinx.serialization/kotlinx-serialization-core/kotlinx.serialization/-k-serializer/) and the [Json](https://kotlinlang.org/api/kotlinx.serialization/kotlinx-serialization-json/kotlinx.serialization.json/-json/) to change the way your data is serialized.
+
+```kotlin
+import io.github.hansanto.kault.engine.kv.v2.createOrUpdateSecret
+
+public object MySecretSerializer: KSerializer<MySecret> {
+    // ...
+}
+
+@Serializable
+data class MySecret(val key1: String, val key2: MySubSecret) {
+
+    @Serializable
+    data class MySubSecret(val key3: String)
+}
+
+val kv2 = vaultClient.secret.kv2
+kv2.createOrUpdateSecret("my-secret") {
+    data(
+        data = MySecret("value1", MySecret.MySubSecret("value3")),
+        serializer = MySecretSerializer, // optional
+        format = Json { // optional
+            serializersModule = SerializersModule { 
+                // ...
+            }
+        }
+    )
+}
+```
+
+
+### Json Object
+
+You can use directly the [JsonElement](https://kotlinlang.org/api/kotlinx.serialization/kotlinx-serialization-json/kotlinx.serialization.json/-json-element/) classes to build your data.
+
+```kotlin
+import io.github.hansanto.kault.engine.kv.v2.createOrUpdateSecret
+
+val kv2 = vaultClient.secret.kv2
+kv2.createOrUpdateSecret("my-secret") {
+    data = JsonObject(
+        mapOf(
+            "key1" to JsonPrimitive("value1"),
+            "key2" to JsonObject(
+                mapOf("key3" to JsonPrimitive("value3"))
+            )
+        )
+    )
 }
 ```
 
