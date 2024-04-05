@@ -255,7 +255,7 @@ val mySecret = response.data<MySecret>()
 print(mySecret) // MySecret(key1=value1, key2=MySubSecret(key3=value3))
 ```
 
-You can also customize the [Serializer](https://kotlinlang.org/api/kotlinx.serialization/kotlinx-serialization-core/kotlinx.serialization/-k-serializer/) and the [Json](https://kotlinlang.org/api/kotlinx.serialization/kotlinx-serialization-json/kotlinx.serialization.json/-json/) to change the way your data is deserialized.
+You can also customize the [Serializer](https://kotlinlang.org/api/kotlinx.serialization/kotlinx-serialization-core/kotlinx.serialization/-k-serializer/) and the [Json](https://kotlinlang.org/api/kotlinx.serialization/kotlinx-serialization-json/kotlinx.serialization.json/-json/) to change the way your secret is deserialized.
 
 ```kotlin
 object MySecretSerializer: KSerializer<MySecret> {
