@@ -7,7 +7,7 @@ You can use them to use the default values and add a new one.
 
 ## Basic configuration
 
-Only the `url` parameter is mandatory in the builder. 
+Only the `url` parameter is mandatory in the builder.
 
 ```kotlin
 import io.github.hansanto.kault.VaultClient
@@ -119,6 +119,16 @@ vaultClient.auth.login {
 
 Use `vaultClient.secret.kv2` to interact with the secret engine.
 
+For example, we will take the following secret structure:
+```json
+{
+  "key1": "value1",
+  "key2": {
+    "key3": "value3"
+  }
+}
+```
+
 ## Create or update
 
 You have several ways to register a new secret.
@@ -131,10 +141,7 @@ val response = kv2.createOrUpdateSecret(...)
 print(response) // KvV2WriteResponse(createdTime=1970-01-01T00:00:00Z, customMetadata=null, deletionTime=null, destroyed=false, version=1)
 ```
 
-### Object serialization
-
-> [!NOTE]
-> Recommended to transform your data.
+### Object serialization (recommended)
 
 [Kotlin serialization](https://kotlinlang.org/docs/serialization.html) can be used to transform an instance of a class into a secret.
 
@@ -159,7 +166,7 @@ You can also customize the [Serializer](https://kotlinlang.org/api/kotlinx.seria
 ```kotlin
 import io.github.hansanto.kault.engine.kv.v2.createOrUpdateSecret
 
-public object MySecretSerializer: KSerializer<MySecret> {
+object MySecretSerializer: KSerializer<MySecret> {
     // ...
 }
 
@@ -203,6 +210,91 @@ kv2.createOrUpdateSecret("my-secret") {
         )
     )
 }
+```
+
+## Read secret
+
+The method `vaultClient.secret.kv2.readSecret` returns an instance of [KvV2ReadResponse](https://github.com/Hansanto/kault/blob/main/src/commonMain/kotlin/io/github/hansanto/kault/engine/kv/v2/response/KvV2ReadResponse.kt) that contains secret information.
+
+By default, the method will return the most recent version of the secret.
+
+```kotlin
+val kv2 = vaultClient.secret.kv2
+val response = kv2.readSecret("my-secret")
+print(response) // KvV2ReadResponse(data={"key1":"value1","key2":{"key3":"value3"}}, metadata=Metadata(createdTime=1970-01-01T00:00:00Z, customMetadata=null, deletionTime=null, destroyed=false, version=1))
+```
+
+### Read a specific version
+
+You can specify the version of the secret you want to read.
+
+```kotlin
+val kv2 = vaultClient.secret.kv2
+// Read the version 8 of the secret
+val response = kv2.readSecret("my-secret", 8)
+print(response) // KvV2ReadResponse(data={"key1":"value1","key2":{"key3":"value3"}}, metadata=Metadata(createdTime=1970-01-01T00:00:00Z, customMetadata=null, deletionTime=null, destroyed=false, version=8))
+```
+
+### Object deserialization (recommended)
+
+[Kotlin serialization](https://kotlinlang.org/docs/serialization.html) can be used to transform a secret into an instance of a class.
+
+If more fields are present in the secret than in the class, they will be ignored.
+
+```kotlin
+@Serializable
+data class MySecret(val key1: String, val key2: MySubSecret) {
+
+    @Serializable
+    data class MySubSecret(val key3: String)
+}
+
+val kv2 = vaultClient.secret.kv2
+val response = kv2.readSecret("my-secret")
+val mySecret = response.data<MySecret>()
+print(mySecret) // MySecret(key1=value1, key2=MySubSecret(key3=value3))
+```
+
+You can also customize the [Serializer](https://kotlinlang.org/api/kotlinx.serialization/kotlinx-serialization-core/kotlinx.serialization/-k-serializer/) and the [Json](https://kotlinlang.org/api/kotlinx.serialization/kotlinx-serialization-json/kotlinx.serialization.json/-json/) to change the way your data is deserialized.
+
+```kotlin
+object MySecretSerializer: KSerializer<MySecret> {
+    // ...
+}
+
+@Serializable
+data class MySecret(val key1: String, val key2: MySubSecret) {
+
+    @Serializable
+    data class MySubSecret(val key3: String)
+}
+
+val kv2 = vaultClient.secret.kv2
+val response = kv2.readSecret("my-secret")
+val mySecret = response.data<MySecret>(
+    serializer = MySecretSerializer, // optional
+    format = Json { // optional
+        serializersModule = SerializersModule {
+            // ...
+        }
+    }
+)
+print(mySecret) // MySecret(key1=value1, key2=MySubSecret(key3=value3))
+```
+
+### Json Object
+
+The field `data` of the response is a [JsonObject](https://kotlinlang.org/api/kotlinx.serialization/kotlinx-serialization-json/kotlinx.serialization.json/-json-object/) class.
+
+You can get a specific key or the entire object.
+
+```kotlin
+val kv2 = vaultClient.secret.kv2
+val response = kv2.readSecret("my-secret")
+val data = response.data
+println(data) // {"key1":"value1","key2":{"key3":"value3"}}
+println(data?.get("key1")) // "value1"
+println(data?.get("key2")) // {"key3":"value3"}
 ```
 
 TODO
