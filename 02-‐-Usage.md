@@ -20,8 +20,8 @@ val vaultClient = VaultClient {
 ## With authentication token
 
 To set the authentication token, you have two ways:
-- Define it in the builder (useful for testing or if the token is predefined
-- By generating a new one with an HTTP request (we will look at this later)
+- Define it in the builder (useful for testing or if the token is predefined)
+- By generating a new one with an HTTP request ([#Authentication](#Authentication))
 
 ```kotlin
 import io.github.hansanto.kault.VaultClient
