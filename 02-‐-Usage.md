@@ -113,6 +113,8 @@ import io.github.hansanto.kault.auth.approle.login
 vaultClient.auth.login {
   appRole.login { .. }
 }
+
+// New token will be used for the next requests automatically
 ```
 
 # Secret
