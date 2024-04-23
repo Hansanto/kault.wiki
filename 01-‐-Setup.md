@@ -74,3 +74,7 @@ dependencies {
   </dependency>
 </dependencies>
 ```
+
+# HTTP Client
+
+The library will search a [Ktor HTTP Client](https://ktor.io/docs/client-engines.html) in the dependencies. Don't forget to add one according to your use.
