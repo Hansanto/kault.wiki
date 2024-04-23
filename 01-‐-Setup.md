@@ -83,15 +83,15 @@ For some limitations reason (double read of API response), we are using the vers
 
 ```kotlin
 plugins {
-  id("io.ktor.plugin") version "3.0.0-beta-1"
+    id("io.ktor.plugin") version "3.0.0-beta-1"
 }
 
 repositories {
-  maven("https://maven.pkg.jetbrains.space/public/p/ktor/eap")
+    maven("https://maven.pkg.jetbrains.space/public/p/ktor/eap")
 }
 
 dependencies {
-  implementation("io.ktor:ktor-client-<engine>")
+    implementation("io.ktor:ktor-client-<engine>")
 }
 ```
 
