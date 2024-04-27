@@ -94,7 +94,7 @@ This library is used to interact with the [HashiCorp Vault API](https://www.hash
 - [ ] [RADIUS](https://developer.hashicorp.com/vault/api-docs/auth/radius)
 - [ ] [SAML](https://developer.hashicorp.com/vault/api-docs/auth/saml)
 - [ ] [TLS Certificates](https://developer.hashicorp.com/vault/api-docs/auth/cert)
-- [ ] [Token](https://developer.hashicorp.com/vault/api-docs/auth/token)
+- [x] [Token](https://developer.hashicorp.com/vault/api-docs/auth/token)
 - [x] [Username & Password](https://developer.hashicorp.com/vault/api-docs/auth/userpass)
 
 ## System Backend
