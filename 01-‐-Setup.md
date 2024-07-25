@@ -43,7 +43,7 @@ dependencies {
 
 ## Version
 
-For some limitations reason (double read of API response), we are using the version [3.0.0-beta-1](https://github.com/ktorio/ktor/releases/tag/3.0.0-beta-1) of the dependency. Consequently, you need to use this version or greater to use our client.
+For some limitations reason (double read of API response), we are using the version [3.0.0-beta-2](https://github.com/ktorio/ktor/releases/tag/3.0.0-beta-2) of the dependency. Consequently, you need to use this version or greater to use our client.
 
 ```kotlin
 plugins {
