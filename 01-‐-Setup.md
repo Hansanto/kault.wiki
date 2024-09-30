@@ -1,6 +1,6 @@
 Replace `{version}` with the latest version number on Maven Central.
 
-[![Download](https://maven-badges.herokuapp.com/maven-central/io.github.hansanto/kault/badge.svg?style=for-the-badge&logo=appveyor)](https://search.maven.org/search?q=g:io.github.hansanto+kault)
+![Maven Central Version](https://img.shields.io/maven-central/v/io.github.hansanto/kault?style=for-the-badge)
 
 # Build tools
 ## Gradle (groovy)
