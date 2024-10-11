@@ -1,1 +1,1 @@
-![Maven Central Version](https://img.shields.io/maven-central/v/io.github.hansanto/kault?style=for-the-badge)
+[![Maven Central Version](https://img.shields.io/maven-central/v/io.github.hansanto/kault?style=for-the-badge)](https://search.maven.org/search?q=g:io.github.hansanto+kault)
