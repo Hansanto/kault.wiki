@@ -1,6 +1,6 @@
 Replace `{version}` with the latest version number on Maven Central.
 
-![Maven Central Version](https://img.shields.io/maven-central/v/io.github.hansanto/kault?style=for-the-badge)
+[![Maven Central Version](https://img.shields.io/maven-central/v/io.github.hansanto/kault?style=for-the-badge)](https://search.maven.org/search?q=g:io.github.hansanto+kault)
 
 # Build tools
 ## Gradle (groovy)
@@ -41,25 +41,6 @@ dependencies {
 
 # Ktor
 
-## Version
-
-For some reason (double read of API response), we are using version [3.0.0-beta-2](https://github.com/ktorio/ktor/releases/tag/3.0.0-beta-2). Consequently, you need to use this version or greater to use our client.
-
-```kotlin
-plugins {
-    id("io.ktor.plugin") version "3.0.0-beta-2"
-}
-
-repositories {
-    maven("https://maven.pkg.jetbrains.space/public/p/ktor/eap")
-}
-
-dependencies {
-    implementation("io.ktor:ktor-client-<engine>")
-}
-```
-
-
 ## Engine
 
-The library will search a [Ktor HTTP Engine](https://ktor.io/docs/client-engines.html) in the dependencies. Don't forget to add one according to your use.
+The library will search for a [Ktor HTTP Engine](https://ktor.io/docs/client-engines.html) in the dependencies. Remember to add one according to your use.
