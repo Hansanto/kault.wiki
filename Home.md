@@ -49,7 +49,7 @@ This library is used to interact with the [HashiCorp Vault API](https://www.hash
 
 ### Identity
 
-- [ ] [Entity](https://developer.hashicorp.com/vault/api-docs/secret/identity/entity)
+- [ ] [Entity](https://developer.hashicorp.com/vault/api-docs/secret/identity/entity) ([#258](https://github.com/Hansanto/kault/pull/258))
 - [ ] [Entity Alias](https://developer.hashicorp.com/vault/api-docs/secret/identity/entity-alias)
 - [ ] [Group](https://developer.hashicorp.com/vault/api-docs/secret/identity/group)
 - [ ] [Group Alias](https://developer.hashicorp.com/vault/api-docs/secret/identity/group-alias)
@@ -85,7 +85,7 @@ This library is used to interact with the [HashiCorp Vault API](https://www.hash
 - [ ] [Cloud Foundry](https://developer.hashicorp.com/vault/api-docs/auth/cf)
 - [ ] [GitHub](https://developer.hashicorp.com/vault/api-docs/auth/github)
 - [ ] [Google Cloud](https://developer.hashicorp.com/vault/api-docs/auth/gcp)
-- [ ] [JWT/OIDC](https://developer.hashicorp.com/vault/api-docs/auth/jwt)
+- [x] [JWT/OIDC](https://developer.hashicorp.com/vault/api-docs/auth/jwt)
 - [ ] [Kerberos](https://developer.hashicorp.com/vault/api-docs/auth/kerberos)
 - [x] [Kubernetes](https://developer.hashicorp.com/vault/api-docs/auth/kubernetes)
 - [ ] [LDAP](https://developer.hashicorp.com/vault/api-docs/auth/ldap)
