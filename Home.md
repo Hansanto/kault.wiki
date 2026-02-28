@@ -49,7 +49,7 @@ This library is used to interact with the [HashiCorp Vault API](https://www.hash
 
 ### Identity
 
-- [ ] [Entity](https://developer.hashicorp.com/vault/api-docs/secret/identity/entity) ([#258](https://github.com/Hansanto/kault/pull/258))
+- [x] [Entity](https://developer.hashicorp.com/vault/api-docs/secret/identity/entity)
 - [ ] [Entity Alias](https://developer.hashicorp.com/vault/api-docs/secret/identity/entity-alias)
 - [ ] [Group](https://developer.hashicorp.com/vault/api-docs/secret/identity/group)
 - [ ] [Group Alias](https://developer.hashicorp.com/vault/api-docs/secret/identity/group-alias)
