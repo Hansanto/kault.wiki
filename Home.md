@@ -142,7 +142,7 @@ This library is used to interact with the [HashiCorp Vault API](https://www.hash
 - [ ] [/sys/plugins/reload/backend](https://developer.hashicorp.com/vault/api-docs/system/plugins-reload-backend)
 - [ ] [/sys/plugins/catalog](https://developer.hashicorp.com/vault/api-docs/system/plugins-catalog)
 - [ ] [/sys/plugins/runtimes/catalog](https://developer.hashicorp.com/vault/api-docs/system/plugins-runtimes-catalog)
-- [ ] [/sys/policy](https://developer.hashicorp.com/vault/api-docs/system/policy)
+- [x] [/sys/policy](https://developer.hashicorp.com/vault/api-docs/system/policy)
 - [ ] [/sys/policies](https://developer.hashicorp.com/vault/api-docs/system/policies)
 - [ ] [/sys/policies/password](https://developer.hashicorp.com/vault/api-docs/system/policies-password)
 - [ ] [/sys/pprof](https://developer.hashicorp.com/vault/api-docs/system/pprof)
