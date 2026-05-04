@@ -27,7 +27,7 @@ Here is a list of the supported platforms on which the library can be used.
 - ✅ tvosSimulatorArm64
 - ✅ tvosArm64
 
-[Tier 3](https://kotlinlang.org/docs/native-target-support.html#tier-2)
+[Tier 3](https://kotlinlang.org/docs/native-target-support.html#tier-3)
 
 - ❌ androidNativeArm32
 - ❌ androidNativeArm64
