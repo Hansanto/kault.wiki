@@ -1,5 +1,42 @@
 This library is used to interact with the [HashiCorp Vault API](https://www.hashicorp.com/products/vault).
 
+# Targets
+
+Here is a list of the supported platforms on which the library can be used.
+
+- ✅ JVM
+- ✅ JS
+- ✅ WasmJS
+- ❌ WasmWasi
+
+## Native
+
+[Tier 1](https://kotlinlang.org/docs/native-target-support.html#tier-1)
+
+- ✅ macosArm64
+- ✅ iosSimulatorArm64
+- ✅ iosArm64
+
+[Tier 2](https://kotlinlang.org/docs/native-target-support.html#tier-2)
+
+- ✅ linuxX64
+- ✅ linuxArm64
+- ✅ watchosSimulatorArm64
+- ✅ watchosArm32
+- ✅ watchosArm64
+- ✅ tvosSimulatorArm64
+- ✅ tvosArm64
+
+[Tier 3](https://kotlinlang.org/docs/native-target-support.html#tier-2)
+
+- ❌ androidNativeArm32
+- ❌ androidNativeArm64
+- ❌ androidNativeX86
+- ❌ androidNativeX64
+- ✅ mingwX64
+- ❌ watchosDeviceArm64
+- ✅ iosX64
+
 # Contributing
 
 - [Contribution guidelines](https://github.com/Hansanto/kault/blob/main/CONTRIBUTING.md)
